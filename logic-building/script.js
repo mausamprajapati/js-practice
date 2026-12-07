@@ -919,21 +919,20 @@ For an empty string or cancelled input, show “Canceled” */
 
 let role = prompt("who are you?");
 
-if(role === null){
+if (role === null) {
   alert("canceled!");
-}else if(role === "Admin"){
+} else if (role === "Admin") {
   let pass = prompt("password");
-  if(pass === null){
-    alert("canceled!")
-  }else if(pass === "TheMaster"){
+  if (pass === null) {
+    alert("canceled!");
+  } else if (pass === "TheMaster") {
     alert("welcome!");
-  }else{
-    alert("wrong password!")
+  } else {
+    alert("wrong password!");
   }
-}else{
+} else {
   alert("I don't know you");
 }
-
 
 /* Write a loop which prompts for a number greater than 100. If the visitor enters another number – ask them to input again.
 
@@ -941,9 +940,51 @@ The loop must ask for a number until either the visitor enters a number greater 
 
 Here we can assume that the visitor only inputs numbers. There’s no need to implement a special handling for a non-numeric input in this task. */
 
-
 let i;
-do{
+do {
   i = prompt("Enter a number greater then 100");
+} while (i !== null && i !== undefined && i <= 100);
 
-}while(i !== null && i !== undefined && i <= 100);
+/* Write a function pow(x,n) that returns x in power n. Or, in other words, multiplies x by itself n times and returns the result.
+
+pow(3, 2) = 3 * 3 = 9
+pow(3, 3) = 3 * 3 * 3 = 27
+pow(1, 100) = 1 * 1 * ...* 1 = 1
+Create a web-page that prompts for x and n, and then shows the result of pow(x,n).
+
+P.S. In this task the function should support only natural values of n: integers up from 1. */
+
+function pow(x, n) {
+  return x ** n;
+}
+
+let x = +prompt("x?");
+let n = +prompt("n?");
+
+if (n < 1) {
+  alert(`${n} is not allowed! Please enter positive integer`);
+  n = +prompt("n?");
+  alert(pow(x, n));
+} else {
+  alert(pow(x, n));
+}
+
+/* Write a function filterRange(arr, a, b) that gets an array arr, looks for elements with values higher or equal to a and lower or equal to b and return a result as an array.
+
+The function should not modify the array. It should return the new array */
+
+{
+  let arr = [5, 3, 8, 4];
+
+  function filterRange(arr, a, b) {
+    return arr.filter(function (value) {
+      if (value >= a && value <= b) return value;
+    });
+  }
+
+  let filtered = filterRange(arr, 1, 4);
+  console.log(filtered);
+  console.log(arr);
+}
+
+
